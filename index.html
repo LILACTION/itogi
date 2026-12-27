@@ -39,7 +39,7 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 function el(ch){var e=document.createElement('span');e.className='fx';e.textContent=ch;e.setAttribute('aria-hidden','true');document.body.appendChild(e);return e}
 for(var i=0;i<12;i++){var e=el(i%4==3?'💋':'♥');e.classList.add('up');e.style.left=(i*8.3+Math.random()*5)+'%';e.style.fontSize=(14+Math.random()*16)+'px';e.style.animationDuration=(9+Math.random()*9)+'s';e.style.animationDelay=(-Math.random()*16)+'s'}
 addEventListener('click',function(ev){if(ev.target.closest('textarea,label,button'))return;for(var i=0;i<6;i++){(function(){var h=el(i%3?'♥':'💋');h.style.left=ev.clientX+'px';h.style.top=ev.clientY+'px';h.style.fontSize='22px';h.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:1},{transform:'translate('+(Math.random()*140-70)+'px,'+(-50-Math.random()*100)+'px) scale(1.2)',opacity:0}],{duration:1100,easing:'ease-out'}).onfinish=function(){h.remove()}})()}});
-var o=new IntersectionObserver(function(a){a.forEach(function(x){if(!x.isIntersecting)return;[].forEach.call(x.target.firstElementChild.children,function(c,i){c.animate([{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{duration:600,delay:i*140,easing:'ease-out',fill:'backwards'})})})},{threshold:.6});
+var o=new IntersectionObserver(function(a){a.forEach(function(x){if(!x.isIntersecting)return;[].forEach.call(x.target.firstElementChild.children,function(c,i){c.animate([{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{duration:1400,delay:i*350,easing:'ease-out',fill:'backwards'})})})},{threshold:.6});
 document.querySelectorAll('section').forEach(function(s){o.observe(s)});
 })();
 </script></body></html>
