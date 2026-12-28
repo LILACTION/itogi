@@ -50,4 +50,13 @@ document.addEventListener('click',function(e){if(!e.target.closest('textarea,lab
 var y;document.addEventListener('touchstart',function(e){y=e.touches[0]},{passive:true});
 document.addEventListener('touchmove',function(e){if(e.target.tagName!=='TEXTAREA'&&y&&(Math.abs(e.touches[0].clientX-y.clientX)>30||Math.abs(e.touches[0].clientY-y.clientY)>30))hide()},{passive:true});
 })();
+</script><button id="done" type="button" style="display:none;position:fixed;top:8px;right:8px;z-index:10;width:auto;height:44px;padding:0 18px;border-radius:22px;border:0;background:#C8102E;color:#fff;font-size:16px">Готово ✓</button>
+<script>
+(function(){
+var d=document.getElementById('done');
+function close(e){e.preventDefault();var a=document.activeElement;if(a&&a.blur)a.blur();var w=window.Telegram&&Telegram.WebApp;if(w&&w.hideKeyboard)w.hideKeyboard();d.style.display='none'}
+document.addEventListener('focusin',function(e){if(e.target.tagName==='TEXTAREA')d.style.display='block'});
+document.addEventListener('focusout',function(){setTimeout(function(){if(document.activeElement.tagName!=='TEXTAREA')d.style.display='none'},200)});
+d.addEventListener('touchend',close);d.addEventListener('click',close);
+})();
 </script></body></html>
